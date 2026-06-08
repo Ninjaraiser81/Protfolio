@@ -2,57 +2,71 @@
 
 ## Quick Deploy to GitHub Pages
 
-### Step 1: Push your code
+### Step 1: Configure GitHub Pages
+1. Go to https://github.com/Ninjaraiser81/Protfolio/settings/pages
+2. Under **Source**, select:
+   - **Deploy from a branch**
+   - **Branch**: `main`
+   - **Folder**: `/ (root)`
+3. Click **Save**
+
+### Step 2: Push code
 ```bash
 cd /workspaces/Protfolio
 git add .
-git commit -m "Add carbon footprint awareness platform"
+git commit -m "Deploy carbon footprint platform"
 git push origin main
 ```
 
-### Step 2: Enable GitHub Pages
-1. Go to https://github.com/Ninjaraiser81/Protfolio/settings/pages
-2. Under "Source", select:
-   - **Branch**: main
-   - **Folder**: /dist
-3. Click **Save**
+### Step 3: Monitor deployment
+Check https://github.com/Ninjaraiser81/Protfolio/actions
 
-### Step 3: Wait for deployment
-GitHub Actions will automatically:
-- Install dependencies
-- Build the project
-- Deploy to `https://Ninjaraiser81.github.io/Protfolio`
-
-Check the **Actions** tab to see deployment status.
+**Site goes live at:**
+```
+https://Ninjaraiser81.github.io/Protfolio
+```
 
 ---
 
-## What Gets Deployed
+## If Actions Still Fails
 
-The `/dist` folder contains:
-- `index.html` — main interface with Chart.js visualizations
-- `styles.css` — responsive styling
-- `script.js` — carbon calculations and app logic
-- `README.md` — documentation
+### Manual Deploy (Alternative)
 
-## Features Live
-
-✅ Emissions breakdown pie chart
-✅ Progress bar visualization
-✅ Real-time status indicators (🟢🟠🔴)
-✅ 5 actionable recommendations
-✅ Local storage persistence
-✅ Accurate CO₂ calculations with decimal precision
-
-## Testing Before Deploy
-
+1. Build locally:
 ```bash
-npm run preview
-# Then visit http://localhost:8080
+npm run build
 ```
+
+2. Create `gh-pages` branch:
+```bash
+git checkout --orphan gh-pages
+git rm -rf .
+cp -r dist/* .
+git add .
+git commit -m "Deploy dist files"
+git push -u origin gh-pages
+```
+
+3. Go to repo **Settings → Pages**
+4. Set Source to: **Branch: gh-pages**, **Folder: / (root)**
+
+---
 
 ## Troubleshooting
 
-- **No action triggered?** Ensure `.github/workflows/deploy.yml` is committed and pushed
-- **Build failed?** Run `npm run build` locally to check for errors
-- **Site not showing?** Wait 1-2 minutes, then check Pages settings
+**Q: Pages shows 404?**
+- Wait 1-2 minutes for deployment
+- Verify branch shows in Actions as "passed"
+- Check Settings → Pages shows correct source
+
+**Q: GitHub Actions still failing?**
+- The fallback is manual deploy (see above)
+- Or deploy to Netlify/Vercel instead
+
+## What Gets Deployed
+- ✅ Emissions chart with Chart.js
+- ✅ Real-time CO₂ calculations
+- ✅ Progress visualization
+- ✅ 5 actionable recommendations
+- ✅ Local storage tracking
+

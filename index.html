@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carbon Footprint Awareness</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Carbon Footprint Awareness</p>
+        <h1>Understand, track, and reduce your footprint.</h1>
+        <p class="lead">A simple tool to estimate your impact, monitor progress, and discover everyday actions you can take.</p>
+      </div>
+    </header>
+
+    <section class="panel" id="estimate-panel">
+      <div class="panel-heading">
+        <h2>Estimate your baseline footprint</h2>
+        <p>Answer a few questions to get a personalized carbon score.</p>
+      </div>
+      <form id="footprint-form" class="grid-form">
+        <label>
+          Weekly car miles
+          <input type="number" id="carMiles" min="0" value="40" />
+        </label>
+        <label>
+          Daily electricity use (kWh)
+          <input type="number" id="electricity" min="0" value="25" />
+        </label>
+        <label>
+          Weekly flights
+          <input type="number" id="flights" min="0" value="0" />
+        </label>
+        <label>
+          Diet type
+          <select id="diet">
+            <option value="meat">Meat-heavy</option>
+            <option value="mixed" selected>Mixed</option>
+            <option value="plant">Plant-based</option>
+          </select>
+        </label>
+        <button type="submit" class="primary">Calculate my score</button>
+      </form>
+    </section>
+
+    <section class="panel" id="dashboard-panel">
+      <div class="panel-heading">
+        <h2>Your personalized insights</h2>
+        <p>Track your emissions and see where small actions can make a big difference.</p>
+      </div>
+      <div class="cards-grid">
+        <article class="card">
+          <h3>Current footprint</h3>
+          <p class="metric" id="score-value">—</p>
+          <p class="metric-label">kg CO₂e / week</p>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="progress-label" id="progress-label"></p>
+        </article>
+        <article class="card">
+          <h3>Potential savings</h3>
+          <p class="metric" id="savings-value">—</p>
+          <p class="metric-label">kg CO₂e possible</p>
+        </article>
+        <article class="card">
+          <h3>Status</h3>
+          <p id="status-text" style="margin: 16px 0;">Calculate to start</p>
+        </article>
+      </div>
+
+      <div class="panel-subsection">
+        <h3>Emissions breakdown</h3>
+        <div class="chart-container">
+          <canvas id="breakdownChart"></canvas>
+        </div>
+        <div id="breakdown-details" class="breakdown-details"></div>
+      </div>
+
+      <div class="panel-subsection">
+        <h3>Recommended actions</h3>
+        <div id="actions-list" class="action-grid"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="activity-panel">
+      <div class="panel-heading">
+        <h2>Track simple actions</h2>
+        <p>Log progress and see your footprint adapt over time.</p>
+      </div>
+      <div class="action-log">
+        <label>
+          Choose an action
+          <select id="activitySelect"></select>
+        </label>
+        <button id="trackButton" class="secondary">Track action</button>
+      </div>
+      <div id="history" class="history-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
